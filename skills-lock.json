@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "no-ai-design-slop": {
+      "commit": "d84065d6b19f4a2cf69b550e342d651a82411840",
+      "computedHash": "9c83a9f3855b69dab04224cec2bfc821107d3f0d1da2f5584bdfc550807446b3",
+      "skillPath": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "no-ai-slop": {
+      "commit": "000650b156983f5159695b441477f4e63b25dc85",
+      "computedHash": "325408c3843e4a9d148a439fa665a0722d1248e23da8ef84646c9647ff4b3f88",
+      "skillPath": "skills/no-ai-slop/SKILL.md",
+      "source": "petergyang/no-ai-slop",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "ee0b0d82edfc0b352f78943a4703b7866d0f98e6",
+      "computedHash": "4bbcb6719a8f0f6f7fb46752e1c360791d7758a837708e300a06fc7d6907938c",
+      "skillPath": "harness/pstack/claude-code/skills/unslop/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

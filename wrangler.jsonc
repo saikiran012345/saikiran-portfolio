@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The worker name becomes the first part of the public URL: saikiran-ai-agents.<account>.workers.dev
+  "name": "saikiran-ai-agents",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+  // Lead storage: after creating a KV namespace, add
+  // "kv_namespaces": [{ "binding": "LEADS", "id": "<namespace id>" }]
+}
