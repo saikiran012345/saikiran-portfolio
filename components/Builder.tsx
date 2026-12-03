@@ -151,6 +151,13 @@ const highlights = [
 export function Builder() {
   const reduce = useReducedMotion();
   const [resumeOpen, setResumeOpen] = useState(false);
+
+  // The voice guide can open the resume when a visitor asks to see it.
+  useEffect(() => {
+    const open = () => setResumeOpen(true);
+    window.addEventListener("guide:open-resume", open);
+    return () => window.removeEventListener("guide:open-resume", open);
+  }, []);
   const float = (delay: number) =>
     reduce ? {} : { animate: { y: [0, -10, 0] }, transition: { duration: 6, repeat: Infinity, ease: "easeInOut" as const, delay } };
 

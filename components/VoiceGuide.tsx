@@ -4,6 +4,7 @@ import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { LoaderCircle, Mic, MicOff, PhoneOff, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { guideSections } from "@/lib/guide-sections";
 
 type Line = { id: number; who: "guide" | "you"; text: string };
 type Problem = "mic" | "setup" | "failed" | null;
@@ -34,15 +35,74 @@ function Panel({ onClose }: { onClose: () => void }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [problem, setProblem] = useState<Problem>(null);
   const [requesting, setRequesting] = useState(false);
+  const [compact, setCompact] = useState(false);
   const nextId = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
 
+  // The conversation id is sent to our server when the call ends, and the server
+  // emails Sai Kiran the transcript fetched from ElevenLabs (see app/api/guide-report).
+  const conversationId = useRef<string | null>(null);
+  const reported = useRef<Set<string>>(new Set());
+  const details = useRef<Record<string, string>>({});
+
+  const report = () => {
+    const id = conversationId.current;
+    if (!id || reported.current.has(id)) return;
+    reported.current.add(id);
+    const body = JSON.stringify({ conversationId: id, details: details.current });
+    if (!navigator.sendBeacon?.("/api/guide-report", new Blob([body], { type: "application/json" }))) {
+      fetch("/api/guide-report", { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
+    }
+  };
+
   const { status, isSpeaking, isMuted, setMuted, startSession, endSession } = useConversation({
+    onConnect: ({ conversationId: id }) => {
+      conversationId.current = id;
+      details.current = {};
+    },
+    onDisconnect: () => report(),
     onMessage: ({ message, source }) => {
       if (!message) return;
       setLines((all) => [...all, { id: nextId.current++, who: source === "ai" ? "guide" : "you", text: message }]);
     },
     onError: () => setProblem("failed"),
+    clientTools: {
+      // Scrolls the page to a section, or opens the resume or certificate pop-up.
+      show_section: ({ section }: { section?: unknown }) => {
+        const found = guideSections.find((s) => s.key === section);
+        if (!found) return `Unknown section. Use one of: ${guideSections.map((s) => s.key).join(", ")}.`;
+        // On phones the panel would cover what is being shown, so fold it down to its controls.
+        if (window.matchMedia("(max-width: 639px)").matches) setCompact(true);
+        if (found.key === "resume") {
+          window.dispatchEvent(new Event("guide:open-resume"));
+          return "The resume is now open on the visitor's screen.";
+        }
+        const el = document.getElementById(found.target);
+        if (!el) return "That section is not on this page.";
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
+        if (lenis) lenis.scrollTo(el, { offset: -72 });
+        else el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (found.key === "certificate") window.setTimeout(() => window.dispatchEvent(new Event("guide:open-certificate")), 900);
+        return `Now showing "${found.name}" on the visitor's screen.`;
+      },
+      // Keeps what the visitor shared, so the email to Sai Kiran has it even if the call drops.
+      save_visitor_details: (params: Record<string, unknown>) => {
+        for (const [k, v] of Object.entries(params)) {
+          if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+            const text = String(v).trim().slice(0, 300);
+            if (text) details.current[k] = text;
+          }
+        }
+        return "Saved.";
+      },
+    },
+  });
+
+  // If the visitor closes the tab mid-call, still report the conversation.
+  useEffect(() => {
+    const onHide = () => report();
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
   });
 
   const connected = status === "connected";
@@ -105,7 +165,12 @@ function Panel({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <div ref={logRef} className="flex min-h-40 flex-1 flex-col gap-3 overflow-y-auto p-4" aria-live="polite">
+      {compact && (
+        <button type="button" onClick={() => setCompact(false)} className="border-b border-line px-4 py-2.5 text-left text-sm text-mute hover:text-fg">
+          Show the conversation
+        </button>
+      )}
+      <div ref={logRef} className={`${compact ? "hidden" : "flex"} min-h-40 flex-1 flex-col gap-3 overflow-y-auto p-4`} aria-live="polite">
         {lines.length === 0 ? (
           <p className="m-auto max-w-[17rem] text-center text-[0.9375rem] text-mute">
             Describe your business, or ask the guide to act as your own agent while you play a
@@ -168,7 +233,8 @@ export function VoiceGuide() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    // Escape closes an open resume or certificate pop-up first, not the guide (which would end the call).
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && !document.querySelector("dialog[open]") && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);

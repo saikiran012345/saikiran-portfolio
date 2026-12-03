@@ -23,6 +23,13 @@ export function Certificates() {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
+  // The voice guide can open the certificate when a visitor asks to see it.
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener("guide:open-certificate", show);
+    return () => window.removeEventListener("guide:open-certificate", show);
+  }, []);
+
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;

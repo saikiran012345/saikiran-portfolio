@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function Industries() {
   return (
-    <section aria-labelledby="industries-title" className="shell py-20 lg:py-32">
+    <section id="industries" aria-labelledby="industries-title" className="shell py-20 lg:py-32">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal from="left" className="lg:sticky lg:top-28 lg:self-start">
           

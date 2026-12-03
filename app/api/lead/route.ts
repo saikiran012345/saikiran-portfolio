@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { detailsTable, emailConfigured, escapeHtml, indianTime, sendEmail } from "@/lib/email";
 
 type Lead = Record<string, string | boolean>;
 
@@ -41,17 +42,9 @@ async function saveLead(lead: Lead) {
   await writeFile(file, JSON.stringify(leads, null, 2));
 }
 
-const escape = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-// Emails each callback request to Sai Kiran through Resend (resend.com).
-// Needs RESEND_API_KEY. Without a verified domain, Resend only delivers to the
-// address the Resend account was created with, so sign up with LEAD_NOTIFY_EMAIL.
+// Emails each callback request to Sai Kiran (lib/email.ts).
 async function emailLead(lead: Lead) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return false;
-  const to = process.env.LEAD_NOTIFY_EMAIL || "psaikiranreddy8330@gmail.com";
-  const from = process.env.LEAD_FROM_EMAIL || "Portfolio <onboarding@resend.dev>";
+  if (!emailConfigured()) return false;
   const rows: [string, string][] = [
     ["Name", String(lead.name)],
     ["Business", String(lead.business)],
@@ -59,27 +52,14 @@ async function emailLead(lead: Lead) {
     ["Email", String(lead.email || "Not given")],
     ["Where the time goes", String(lead.task)],
     ["Notes", String(lead.notes || "None")],
-    ["Received", new Date(String(lead.receivedAt)).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })],
+    ["Received", indianTime(new Date(String(lead.receivedAt)))],
   ];
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
-  const html = `<p>New callback request from your portfolio.</p><table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows
-    .map(([k, v]) => `<tr><td style="color:#555;vertical-align:top"><b>${k}</b></td><td>${escape(v).replace(/\n/g, "<br>")}</td></tr>`)
-    .join("")}</table><p><a href="tel:${escape(String(lead.phone))}">Call ${escape(String(lead.name))}</a></p>`;
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      subject: `Callback request: ${lead.name}, ${lead.business}`,
-      text,
-      html,
-      ...(lead.email ? { reply_to: String(lead.email) } : {}),
-    }),
+  return sendEmail({
+    subject: `Callback request: ${lead.name}, ${lead.business}`,
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+    html: `<p>New callback request from your portfolio.</p>${detailsTable(rows)}<p><a href="tel:${escapeHtml(String(lead.phone))}">Call ${escapeHtml(String(lead.name))}</a></p>`,
+    replyTo: lead.email ? String(lead.email) : undefined,
   });
-  if (!res.ok) throw new Error(`Resend returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  return true;
 }
 
 export async function POST(request: Request) {
