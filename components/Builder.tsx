@@ -208,7 +208,7 @@ export function Builder() {
               {...float(0.6)}
             >
               <span className="size-1.5 animate-pulse-soft rounded-full bg-mint" />
-              Open to AI startup roles
+              Open to AI full stack and automation roles
             </motion.span>
           </div>
         </Reveal>

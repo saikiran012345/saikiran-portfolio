@@ -7,11 +7,19 @@ import { nav, site } from "@/lib/site";
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <span
-        aria-hidden="true"
-        className="grid size-8 place-items-center rounded-[0.6rem] bg-fg font-display text-[0.8125rem] font-bold tracking-[-0.04em] text-ink"
-      >
-        SK
+      <span className="relative block size-9 shrink-0">
+        <img
+          src="/images/avatar.jpg"
+          alt=""
+          width={192}
+          height={192}
+          className="size-full rounded-full object-cover ring-1 ring-line-strong"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-ink bg-mint"
+          title="Open to work"
+        />
       </span>
       <span className="flex flex-col leading-none">
         <span className="font-display text-[1rem] font-semibold tracking-[-0.02em]">{site.name}</span>
