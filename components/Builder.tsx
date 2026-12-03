@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ResumeModal } from "./ResumeModal";
 import { resume } from "@/lib/resume";
 import { Reveal } from "./Reveal";
+import { TalenserWork } from "./TalenserWork";
 import { Tilt } from "./Tilt";
 
 function LinkedInIcon() {
@@ -253,6 +254,7 @@ export function Builder() {
           </div>
         </Reveal>
       </div>
+      <TalenserWork />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
   );

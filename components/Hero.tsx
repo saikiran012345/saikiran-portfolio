@@ -202,19 +202,19 @@ export function Hero() {
           </h1>
 
           <motion.p {...fade(0.95)} className="lead mt-7 max-w-[34rem]">
-            Hi, I&apos;m {resume.shortName}. My agents take orders, raise invoices, chase payments and
-            call back new leads. I build each one around how your business already works, then keep it
-            running. Everything here is my own work, including the voice agent you can talk to.
+            Hi, I&apos;m {resume.shortName}, an AI Full Stack Developer in Hyderabad. At Talenser I
+            built most of the hiring platform: the website, the backend and an AI voice agent. Below you
+            can see that work and try three AI agents I built for everyday business jobs.
           </motion.p>
 
           <motion.div {...fade(1.1)} className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="btn btn-primary">
-              Have my agent call you
+            <a href="#builder" className="btn btn-primary">
+              See what I&apos;ve built
               <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a href="#walkthrough" className="btn btn-ghost">
+            <a href="#agents" className="btn btn-ghost">
               <Play size={14} aria-hidden="true" />
-              Watch the walkthrough
+              Try the AI agents
             </a>
           </motion.div>
         </motion.div>

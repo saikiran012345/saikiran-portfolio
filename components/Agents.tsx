@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, FileText, PhoneCall, Wallet } from "lucide-react";
+import { ArrowRight, Check, FileText, PhoneCall, Wallet } from "lucide-react";
+import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { agents } from "@/lib/content";
@@ -86,14 +87,14 @@ export function Agents() {
             const Icon = icons[item.id as keyof typeof icons];
             const selected = item.id === activeId;
             return (
+              <div key={item.id} className="relative">
               <button
-                key={item.id}
                 role="tab"
                 id={`tab-${item.id}`}
                 aria-selected={selected}
                 aria-controls="agent-panel"
                 onClick={() => select(item.id)}
-                className={`spotlight relative overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-200 ${
+                className={`spotlight relative w-full overflow-hidden rounded-2xl border p-5 pb-14 text-left transition-colors duration-200 ${
                   selected
                     ? "border-mint/40 bg-mint/[0.06]"
                     : "border-line bg-panel/60 hover:border-line-strong"
@@ -116,6 +117,14 @@ export function Agents() {
                 </span>
                 <span className="mt-3 block text-sm text-mute">{item.summary}</span>
               </button>
+              <Link
+                href={`/agents/${item.id}`}
+                className="absolute bottom-4 left-5 inline-flex items-center gap-1.5 text-sm font-medium text-mint hover:underline"
+              >
+                Try it yourself
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              </div>
             );
           })}
         </div>
@@ -209,6 +218,10 @@ export function Agents() {
               <dd className="mt-1.5 text-[0.9375rem]">{agent.outcome}</dd>
             </div>
           </dl>
+          <Link href={`/agents/${agent.id}`} className="btn btn-primary relative mt-6">
+            Try this agent yourself, with sample data
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

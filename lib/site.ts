@@ -9,12 +9,12 @@ export const site = {
 };
 
 export const nav = [
-  { href: "#agents", label: "Agents" },
   { href: "#how", label: "How I work" },
-  { href: "#savings", label: "Savings" },
-  { href: "#walkthrough", label: "Walkthrough" },
   { href: "#builder", label: "About me" },
   { href: "#certificates", label: "Certificate" },
+  { href: "#agents", label: "Agents" },
+  { href: "#walkthrough", label: "Walkthrough" },
+  { href: "#savings", label: "Savings" },
 ];
 
 // Optional generated media (see docs/media-prompts.md). Put the file in public/media and set its path here.

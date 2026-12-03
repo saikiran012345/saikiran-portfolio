@@ -24,14 +24,14 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Stats />
-        <Agents />
         <Process />
-        <Calculator />
-        <Explainer />
-        <Industries />
         <Builder />
         <Certificates />
+        <Agents />
+        <Explainer />
+        <Calculator />
+        <Stats />
+        <Industries />
         <LeadForm />
       </main>
       <Footer />
