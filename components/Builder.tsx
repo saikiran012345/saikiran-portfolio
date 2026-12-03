@@ -208,6 +208,9 @@ export function Builder() {
                     <p className="font-display text-lg font-semibold tracking-tight">{resume.name}</p>
                     <p className="mt-0.5 text-[0.75rem] text-mint">AI full stack and automation</p>
                   </div>
+                  <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] text-fg/80">
+                    AI-generated video
+                  </p>
                 </div>
               </Tilt>
             </motion.div>

@@ -357,7 +357,7 @@ export function Explainer() {
 
             <p className="text-xs text-dim">
               {hasAudio ? "Narrated, with captions · " : ""}
-              {index + 1} / {scenes.length}
+              Scenes generated with Google Veo · {index + 1} / {scenes.length}
             </p>
             {hasAudio && <audio ref={audioRef} preload="none" className="hidden" />}
           </div>
