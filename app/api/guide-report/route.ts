@@ -176,6 +176,7 @@ export async function POST(request: Request) {
   after(async () => {
     try {
       await report(id, details);
+      console.log("GUIDE_REPORT_DONE", id);
     } catch (error) {
       sent.delete(id);
       console.error("Could not email guide conversation", error);
