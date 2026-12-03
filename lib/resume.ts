@@ -46,6 +46,7 @@ export const resume = {
       ],
       bullets: [
         "Built about 80% of the Talenser platform end to end with AI-assisted development (Claude Code, OpenAI Codex) and n8n, designing and developing both the frontend and the backend, including the job posting flow, from requirements to deployment.",
+        "Built AI talent-to-job matching using embeddings, a Cloudflare vector database and RAG (retrieval-augmented generation), so the platform matches candidates to the right roles and companies.",
         "Developed an AI voice agent that handles inbound calls and queries automatically, reducing manual follow-up and support effort.",
         "Built a job-market intelligence automation that turns raw job data into trending-role and salary insights for the business.",
         "Designed AI-driven email automation workflows for outreach and replies, removing repetitive manual work from the team.",
