@@ -1,7 +1,7 @@
 // Single source for the resume: the animated card on the site, the /resume print page and the PDF.
 // After editing, regenerate the PDF with: npm run resume:pdf
 
-export const portfolioUrl = process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://saikiran-ai-agents.workers.dev";
+export const portfolioUrl = process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://saikiran-portfolio-eta.vercel.app";
 
 export const resume = {
   name: "Palle Saikiran Reddy",
