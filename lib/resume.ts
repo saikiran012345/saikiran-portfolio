@@ -20,7 +20,7 @@ export const resume = {
   skills: [
     {
       group: "AI and Agents",
-      items: ["AI Agents", "AI Voice Agents", "Conversational AI", "LLM Integration", "Prompt Engineering", "Generative AI", "ElevenLabs Agents", "Text-to-Speech"],
+      items: ["AI Agents", "AI Voice Agents", "Conversational AI", "LLM Integration", "Prompt Engineering", "Generative AI", "ElevenLabs Agents", "Text-to-Speech", "RAG (Retrieval-Augmented Generation)", "Embeddings", "Vector Databases (Cloudflare)", "Machine Learning Fundamentals", "NLP Fundamentals"],
     },
     {
       group: "Automation",
@@ -32,7 +32,7 @@ export const resume = {
     },
     {
       group: "Tools",
-      items: ["Claude Code", "OpenAI Codex", "Git", "GitHub", "Vercel", "AI-Assisted Development"],
+      items: ["Claude Code", "OpenAI Codex", "Git", "GitHub", "Vercel", "Cloudflare", "Docker", "Hostinger VPS", "AI-Assisted Development"],
     },
   ],
 
