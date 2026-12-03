@@ -110,7 +110,7 @@ function MeReel() {
 }
 
 const highlights = [
-  { value: "4 mo", label: "Intern to full-time at Talenser" },
+  { value: "1 yr", label: "At Talenser, intern to full-time" },
   { value: "~80%", label: "Of the Talenser platform built end to end" },
   { value: "This site", label: "Voice agent, 3D UI and lead capture" },
 ];

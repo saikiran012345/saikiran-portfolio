@@ -15,7 +15,7 @@ export const resume = {
   portfolio: portfolioUrl.replace(/^https?:\/\//, ""),
 
   summary:
-    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. Built about 80% of the Talenser platform end to end, from requirements to deployment, and was promoted from intern to full-time in 4 months. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue.",
+    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. Built about 80% of the Talenser platform end to end, from requirements to deployment, and was promoted from intern to full-time within six months. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue.",
 
   skills: [
     {
@@ -39,10 +39,10 @@ export const resume = {
   experience: [
     {
       company: "Talenser",
-      location: "Hyderabad, India",
+      location: "Hyderabad, India (On-site)",
       roles: [
-        { title: "AI Full Stack Developer", dates: "June 2026 – Present" },
-        { title: "AI Full Stack Developer (Intern)", dates: "March 2026 – June 2026" },
+        { title: "AI-Native Full Stack Developer", dates: "June 2026 – Present" },
+        { title: "AI-Native Full Stack Developer (Intern)", dates: "January 2026 – June 2026" },
       ],
       bullets: [
         "Built about 80% of the Talenser platform end to end with AI-assisted development (Claude Code, OpenAI Codex) and n8n, designing and developing both the frontend and the backend, including the job posting flow, from requirements to deployment.",
