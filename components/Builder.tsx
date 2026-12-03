@@ -16,6 +16,39 @@ function LinkedInIcon() {
   );
 }
 
+const EMAIL_SUBJECT = "Opportunity for an AI Full Stack Developer";
+
+// A plain mailto: link does nothing on computers with no mail app set up, which is
+// most Windows PCs where people use Gmail in the browser. Phones and tablets keep
+// mailto (it opens the Gmail or Mail app). On desktop the button opens a Gmail
+// compose window addressed to Sai Kiran and also copies the address, so anyone on
+// Outlook or another service can paste it.
+function EmailButton() {
+  const [copied, setCopied] = useState(false);
+  const mailto = `mailto:${resume.email}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`;
+
+  const onClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (window.matchMedia("(pointer: coarse)").matches) return; // phone: let mailto open the mail app
+    e.preventDefault();
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(resume.email)}&su=${encodeURIComponent(EMAIL_SUBJECT)}`;
+    window.open(gmail, "_blank", "noopener");
+    navigator.clipboard?.writeText(resume.email).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2600);
+      },
+      () => {},
+    );
+  };
+
+  return (
+    <a href={mailto} onClick={onClick} className="btn btn-ghost" title={resume.email}>
+      <Mail size={16} aria-hidden="true" />
+      <span aria-live="polite">{copied ? "Email copied" : "Email me"}</span>
+    </a>
+  );
+}
+
 // Miniature of the real resume, rendered from the same data as the PDF.
 function ResumeSheet() {
   const r = resume;
@@ -154,10 +187,7 @@ export function Builder() {
               <FileText size={16} aria-hidden="true" />
               View resume
             </button>
-            <a href={`mailto:${resume.email}?subject=${encodeURIComponent("Opportunity for an AI Full Stack Developer")}`} className="btn btn-ghost">
-              <Mail size={16} aria-hidden="true" />
-              Email me
-            </a>
+            <EmailButton />
             <a href={`https://${resume.linkedin}`} target="_blank" rel="noopener" className="btn btn-ghost">
               <LinkedInIcon />
               LinkedIn
