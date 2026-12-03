@@ -6,8 +6,8 @@ export const resumeDocCss = `
   .resume-doc { font-family: Arial, Helvetica, sans-serif; font-size: 9.9pt; line-height: 1.34; color: #111; background: #fff; }
   .resume-doc h1 { font-family: Arial, Helvetica, sans-serif; font-size: 19pt; letter-spacing: 0.02em; margin: 0; font-weight: 700; }
   .resume-doc .title { font-size: 11pt; font-weight: 700; margin: 2px 0 3px; }
-  .resume-doc .contact { font-size: 9.6pt; margin: 0; }
-  .resume-doc a { color: #111; text-decoration: none; }
+  .resume-doc .contact { font-size: 9.6pt; margin: 1px 0 0; }
+  .resume-doc a { color: #1a4fb4; text-decoration: underline; text-underline-offset: 1.5px; }
   .resume-doc h2 { font-family: Arial, Helvetica, sans-serif; font-size: 10.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #111; padding-bottom: 2px; margin: 9px 0 4px; }
   .resume-doc p { margin: 0; }
   .resume-doc ul { margin: 2px 0 0; padding-left: 15px; list-style: disc; }
@@ -25,8 +25,11 @@ export function ResumeDocument({ className = "" }: { className?: string }) {
       <h1>{r.name.toUpperCase()}</h1>
       <p className="title">{r.title}</p>
       <p className="contact">
-        {r.location} | {r.phone} | <a href={`mailto:${r.email}`}>{r.email}</a> |{" "}
-        <a href={`https://${r.linkedin}`}>{r.linkedin}</a> | Portfolio: <a href={portfolioUrl}>{r.portfolio}</a>
+        {r.location} | {r.phone} | <a href={`mailto:${r.email}`}>{r.email}</a>
+      </p>
+      <p className="contact">
+        LinkedIn: <a href={`https://${r.linkedin}`}>{r.linkedin}</a> | GitHub:{" "}
+        <a href={`https://${r.github}`}>{r.github}</a> | Portfolio: <a href={portfolioUrl}>{r.portfolio}</a>
       </p>
 
       <h2>Professional Summary</h2>
@@ -65,12 +68,15 @@ export function ResumeDocument({ className = "" }: { className?: string }) {
       {r.projects.map((p) => (
         <section key={p.name}>
           <p>
-            <span className="bold">{p.name}</span> | {p.stack}
+            <span className="bold">{p.name}</span>
             {p.link && (
               <>
-                {" "}| <a href={portfolioUrl}>{r.portfolio}</a>
+                {" "}| Live: <a href={portfolioUrl}>{r.portfolio}</a>
               </>
             )}
+          </p>
+          <p>
+            <span className="bold">Tech stack:</span> {p.stack}
           </p>
           <ul>
             {p.bullets.map((b) => (

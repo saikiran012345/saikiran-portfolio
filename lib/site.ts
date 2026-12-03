@@ -5,7 +5,7 @@ export const site = {
   tagline: "AI agents for the work your team repeats every day",
   description:
     "Sai Kiran builds AI agents that take orders, raise invoices, chase payments and call back leads, then runs and maintains them.",
-  email: "pvlpvrglobaltradesolutions@gmail.com",
+  email: "psaikiranreddy8330@gmail.com",
 };
 
 export const nav = [

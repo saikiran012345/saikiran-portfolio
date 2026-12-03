@@ -9,8 +9,9 @@ export const resume = {
   title: "AI Full Stack Developer | AI Automation Engineer",
   location: "Hyderabad, Telangana, India",
   phone: "+91 91825 01246",
-  email: "pvlpvrglobaltradesolutions@gmail.com",
+  email: "psaikiranreddy8330@gmail.com",
   linkedin: "linkedin.com/in/skreddytech",
+  github: "github.com/saikiran012345",
   portfolio: portfolioUrl.replace(/^https?:\/\//, ""),
 
   summary:
@@ -31,7 +32,7 @@ export const resume = {
     },
     {
       group: "Tools",
-      items: ["Claude Code", "OpenAI Codex", "Git", "GitHub", "Cloudflare Workers", "AI-Assisted Development"],
+      items: ["Claude Code", "OpenAI Codex", "Git", "GitHub", "Vercel", "AI-Assisted Development"],
     },
   ],
 
@@ -44,7 +45,7 @@ export const resume = {
         { title: "AI Full Stack Developer (Intern)", dates: "March 2026 – June 2026" },
       ],
       bullets: [
-        "Built about 80% of the Talenser platform end to end with AI-assisted development (Claude Code, OpenAI Codex) and n8n, owning product logic, frontend and backend flows from requirements to deployment.",
+        "Built about 80% of the Talenser platform end to end with AI-assisted development (Claude Code, OpenAI Codex) and n8n, designing and developing both the frontend and the backend, including the job posting flow, from requirements to deployment.",
         "Developed an AI voice agent that handles inbound calls and queries automatically, reducing manual follow-up and support effort.",
         "Built a job-market intelligence automation that turns raw job data into trending-role and salary insights for the business.",
         "Designed AI-driven email automation workflows for outreach and replies, removing repetitive manual work from the team.",
