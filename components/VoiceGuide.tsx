@@ -1,10 +1,12 @@
 "use client";
 
 import { ConversationProvider, useConversation } from "@elevenlabs/react";
-import { LoaderCircle, Mic, MicOff, PhoneOff, X } from "lucide-react";
+import { LoaderCircle, MessageSquareText, Mic, MicOff, PhoneOff, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { guideSections } from "@/lib/guide-sections";
+import { guideHighlight, guideScrollTo, isPhone, runGuideAction } from "@/lib/guide-actions";
+import { processSteps } from "@/lib/content";
 
 type Line = { id: number; who: "guide" | "you"; text: string };
 type Problem = "mic" | "setup" | "failed" | null;
@@ -67,23 +69,56 @@ function Panel({ onClose }: { onClose: () => void }) {
     },
     onError: () => setProblem("failed"),
     clientTools: {
-      // Scrolls the page to a section, or opens the resume or certificate pop-up.
-      show_section: ({ section }: { section?: unknown }) => {
+      // Scrolls to a section's heading, then brings its main content fully into view.
+      // Also opens the resume or certificate pop-up.
+      show_section: async ({ section }: { section?: unknown }) => {
         const found = guideSections.find((s) => s.key === section);
         if (!found) return `Unknown section. Use one of: ${guideSections.map((s) => s.key).join(", ")}.`;
-        // On phones the panel would cover what is being shown, so fold it down to its controls.
-        if (window.matchMedia("(max-width: 639px)").matches) setCompact(true);
+        setCompact(true); // fold the panel down so it does not cover what is being shown
         if (found.key === "resume") {
           window.dispatchEvent(new Event("guide:open-resume"));
           return "The resume is now open on the visitor's screen.";
         }
         const el = document.getElementById(found.target);
         if (!el) return "That section is not on this page.";
-        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).__lenis;
-        if (lenis) lenis.scrollTo(el, { offset: -72 });
-        else el.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (found.key === "certificate") window.setTimeout(() => window.dispatchEvent(new Event("guide:open-certificate")), 900);
-        return `Now showing "${found.name}" on the visitor's screen.`;
+        await guideScrollTo(el, { align: "start" });
+        if (found.focus) {
+          // Give the visitor a moment on the heading, then move on to the content.
+          window.setTimeout(() => void guideScrollTo(document.getElementById(found.focus!)), 1600);
+        }
+        if (found.key === "certificate") window.setTimeout(() => window.dispatchEvent(new Event("guide:open-certificate")), 700);
+        return `Now showing "${found.name}" on the visitor's screen${found.focus ? ", heading first and then its content" : ""}.`;
+      },
+      show_agent: async (params: Record<string, unknown>) => {
+        setCompact(true);
+        return runGuideAction("show_agent", params);
+      },
+      set_calculator: async (params: Record<string, unknown>) => {
+        setCompact(true);
+        return runGuideAction("set_calculator", params);
+      },
+      show_walkthrough_scene: async (params: Record<string, unknown>) => {
+        setCompact(true);
+        return runGuideAction("show_walkthrough_scene", params);
+      },
+      // Brings one of the four "how he works" steps into view and outlines it.
+      show_process_step: async ({ step }: { step?: unknown }) => {
+        setCompact(true);
+        const n = Math.min(Math.max(Math.round(Number(step) || 1), 1), processSteps.length);
+        const el = document.getElementById(`how-step-${n}`);
+        await guideScrollTo(isPhone() ? el : document.getElementById("how-steps"));
+        guideHighlight(el);
+        const s = processSteps[n - 1];
+        return `Now outlining step ${n} of ${processSteps.length}, "${s.title}": ${s.text}`;
+      },
+      // Free scrolling, for anything the other tools do not cover.
+      scroll_page: async ({ direction }: { direction?: unknown }) => {
+        const delta = Math.round(window.innerHeight * 0.6) * (direction === "up" ? -1 : 1);
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
+        if (lenis) lenis.scrollTo(window.scrollY + delta, { duration: 0.9 });
+        else window.scrollBy({ top: delta, behavior: "smooth" });
+        await new Promise((r) => setTimeout(r, 950));
+        return `Scrolled ${direction === "up" ? "up" : "down"}.`;
       },
       // Keeps what the visitor shared, so the email to Sai Kiran has it even if the call drops.
       save_visitor_details: (params: Record<string, unknown>) => {
@@ -142,8 +177,48 @@ function Panel({ onClose }: { onClose: () => void }) {
 
   const state = connected ? (isSpeaking ? "Speaking" : "Listening") : connecting ? "Connecting" : "Ready when you are";
 
+  // The tour bar only makes sense during a call.
+  useEffect(() => {
+    if (!connected) setCompact(false);
+  }, [connected]);
+
+  // While the guide is showing the page, it folds into a slim bar: over the top menu on
+  // desktop, along the bottom on phones, so it never covers what it is talking about.
+  if (compact && connected) {
+    return (
+      <motion.div
+        data-guide-panel="bar"
+        role="dialog"
+        aria-label="AI guide"
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        className="fixed inset-x-3 bottom-3 z-[80] flex items-center gap-1.5 rounded-full border border-line-strong bg-panel/95 p-1.5 shadow-[0_20px_50px_-15px_rgb(0_0_0/0.9)] backdrop-blur-xl lg:inset-x-auto lg:bottom-auto lg:left-1/2 lg:top-2.5 lg:w-[26rem] lg:-translate-x-1/2"
+      >
+        <GuideOrb active={isSpeaking} size="size-9" />
+        <p className="min-w-0 flex-1 truncate pl-1 text-sm">
+          <span className="font-medium">AI guide</span>{" "}
+          <span className="font-mono text-xs text-mute" aria-live="polite">
+            · {state}
+          </span>
+        </p>
+        <button type="button" onClick={() => setMuted(!isMuted)} aria-pressed={isMuted} aria-label={isMuted ? "Unmute" : "Mute"} className="grid size-10 place-items-center rounded-full text-mute transition-colors hover:bg-white/10 hover:text-fg">
+          {isMuted ? <MicOff size={16} aria-hidden="true" /> : <Mic size={16} aria-hidden="true" />}
+        </button>
+        <button type="button" onClick={() => setCompact(false)} aria-label="Show the conversation" className="grid size-10 place-items-center rounded-full text-mute transition-colors hover:bg-white/10 hover:text-fg">
+          <MessageSquareText size={16} aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => endSession()} aria-label="End the call" className="grid size-10 place-items-center rounded-full text-danger transition-colors hover:bg-danger/10">
+          <PhoneOff size={16} aria-hidden="true" />
+        </button>
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
+      data-guide-panel="panel"
       role="dialog"
       aria-label="Talk to the AI guide"
       initial={{ opacity: 0, y: 16, scale: 0.96 }}
@@ -165,12 +240,7 @@ function Panel({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      {compact && (
-        <button type="button" onClick={() => setCompact(false)} className="border-b border-line px-4 py-2.5 text-left text-sm text-mute hover:text-fg">
-          Show the conversation
-        </button>
-      )}
-      <div ref={logRef} className={`${compact ? "hidden" : "flex"} min-h-40 flex-1 flex-col gap-3 overflow-y-auto p-4`} aria-live="polite">
+      <div ref={logRef} className={`flex min-h-40 flex-1 flex-col gap-3 overflow-y-auto p-4`} aria-live="polite">
         {lines.length === 0 ? (
           <p className="m-auto max-w-[17rem] text-center text-[0.9375rem] text-mute">
             Describe your business, or ask the guide to act as your own agent while you play a

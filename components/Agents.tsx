@@ -4,6 +4,7 @@ import { Check, FileText, PhoneCall, Wallet } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { agents } from "@/lib/content";
+import { guideHighlight, guideScrollTo, isPhone, useGuideAction } from "@/lib/guide-actions";
 import { Reveal } from "./Reveal";
 
 const icons = { orders: FileText, collections: Wallet, leads: PhoneCall } as const;
@@ -34,6 +35,31 @@ export function Agents() {
     setStep(0);
   };
 
+  // Voice guide: open an agent card and replay its run from the first step.
+  useGuideAction("show_agent", async ({ agent: wanted }) => {
+    const next = agents.find((a) => a.id === wanted) ?? agents[0];
+    const grid = document.getElementById("agents-demo");
+    if (isPhone()) {
+      await guideScrollTo(document.getElementById(`tab-${next.id}`));
+      select(next.id);
+      guideHighlight(document.getElementById(`tab-${next.id}`), 1800);
+      await new Promise((r) => setTimeout(r, 900));
+      await guideScrollTo(panelRef.current);
+      // The card is taller than a phone screen: once the run has ticked through, show its result.
+      window.setTimeout(() => void guideScrollTo(document.getElementById("agent-result")), next.steps.length * STEP_MS + 900);
+    } else {
+      await guideScrollTo(grid);
+      select(next.id);
+      guideHighlight(document.getElementById(`tab-${next.id}`));
+    }
+    return [
+      `Now showing the ${next.name} agent (${next.kicker}). Its run is replaying step by step on screen, about one step a second:`,
+      ...next.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.log}`),
+      `Takes over: ${next.replaces}`,
+      `Result: ${next.outcome}`,
+    ].join("\n");
+  });
+
   // With reduced motion, show the finished run instead of looping.
   const current = reduce ? agent.steps.length : step;
 
@@ -54,7 +80,7 @@ export function Agents() {
         </Reveal>
       </div>
 
-      <div className="mt-12 grid gap-4 lg:grid-cols-[22rem_1fr]">
+      <div id="agents-demo" className="mt-12 grid gap-4 lg:grid-cols-[22rem_1fr]">
         <div role="tablist" aria-label="Agents" className="flex flex-col gap-3">
           {agents.map((item) => {
             const Icon = icons[item.id as keyof typeof icons];
@@ -173,7 +199,7 @@ export function Agents() {
             </motion.ol>
           </AnimatePresence>
 
-          <dl className="relative mt-8 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
+          <dl id="agent-result" className="relative mt-8 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
             <div>
               <dt className="text-[0.8125rem] font-medium text-amber">Takes over</dt>
               <dd className="mt-1.5 text-[0.9375rem]">{agent.replaces}</dd>

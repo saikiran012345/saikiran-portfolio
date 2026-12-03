@@ -32,6 +32,79 @@ const toolConfigs = [
   },
   {
     type: "client",
+    name: "show_agent",
+    description: "Opens one of the three agent cards and replays its run from the first step. Returns the steps, what it takes over and its result.",
+    expects_response: true,
+    response_timeout_secs: 8,
+    parameters: {
+      type: "object",
+      required: ["agent"],
+      properties: {
+        agent: {
+          type: "string",
+          description: "orders (order to invoice), collections (payment collection) or leads (lead to appointment)",
+          enum: ["orders", "collections", "leads"],
+        },
+      },
+    },
+  },
+  {
+    type: "client",
+    name: "show_process_step",
+    description: "Brings one of the four steps of how Sai Kiran works into view and outlines it.",
+    expects_response: true,
+    response_timeout_secs: 5,
+    parameters: {
+      type: "object",
+      required: ["step"],
+      properties: { step: { type: "number", description: "Step number, 1 to 4" } },
+    },
+  },
+  {
+    type: "client",
+    name: "set_calculator",
+    description:
+      "Moves the savings calculator sliders, one after another, to the given values and returns the results now on screen.",
+    expects_response: true,
+    response_timeout_secs: 10,
+    parameters: {
+      type: "object",
+      required: ["tasks_per_day", "minutes_per_task", "staff_cost_per_hour", "agent_cost_per_task"],
+      properties: {
+        tasks_per_day: { type: "number", description: "Tasks handled per day, 10 to 500, in steps of 10" },
+        minutes_per_task: { type: "number", description: "Minutes a person spends on each task, 1 to 30" },
+        staff_cost_per_hour: { type: "number", description: "Staff cost per hour in rupees, 60 to 600, in steps of 10" },
+        agent_cost_per_task: { type: "number", description: "Agent running cost per task in rupees, 1 to 25" },
+      },
+    },
+  },
+  {
+    type: "client",
+    name: "show_walkthrough_scene",
+    description:
+      "Shows one scene of the walkthrough with the recorded voice paused, so you can explain it yourself. Returns the scene's headline and what it says.",
+    expects_response: true,
+    response_timeout_secs: 5,
+    parameters: {
+      type: "object",
+      required: ["scene"],
+      properties: { scene: { type: "number", description: "Scene number, 1 to 5" } },
+    },
+  },
+  {
+    type: "client",
+    name: "scroll_page",
+    description: "Scrolls the visitor's page a little up or down.",
+    expects_response: true,
+    response_timeout_secs: 3,
+    parameters: {
+      type: "object",
+      required: ["direction"],
+      properties: { direction: { type: "string", description: "up or down", enum: ["up", "down"] } },
+    },
+  },
+  {
+    type: "client",
     name: "save_visitor_details",
     description:
       "Saves details the visitor has shared so Sai Kiran can follow up. Call it whenever you learn something new; include only the fields you learned.",

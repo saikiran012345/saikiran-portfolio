@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useId, useState } from "react";
+import { guideHighlight, guideScrollTo, isPhone, useGuideAction } from "@/lib/guide-actions";
 import { Reveal } from "./Reveal";
 import { CountUp } from "./Stats";
 
@@ -61,9 +62,61 @@ export function Calculator() {
   const money = useCallback((n: number) => `₹${rupees.format(Math.round(n))}`, []);
   const whole = useCallback((n: number) => rupees.format(Math.round(n)), []);
 
+  // Voice guide: glide each slider to an example value, one after another, then report the result.
+  useGuideAction("set_calculator", async (args) => {
+    const fields = [
+      { key: "tasks_per_day", set: setTasks, from: tasks, min: 10, max: 500, step: 10 },
+      { key: "minutes_per_task", set: setMinutes, from: minutes, min: 1, max: 30, step: 1 },
+      { key: "staff_cost_per_hour", set: setHourly, from: hourly, min: 60, max: 600, step: 10 },
+      { key: "agent_cost_per_task", set: setPerTask, from: perTask, min: 1, max: 25, step: 1 },
+    ];
+    const final = fields.map((f) => {
+      const raw = Number(args[f.key]);
+      if (!Number.isFinite(raw)) return f.from;
+      return Math.min(f.max, Math.max(f.min, Math.round(raw / f.step) * f.step));
+    });
+
+    const phone = isPhone();
+    await guideScrollTo(document.getElementById(phone ? "savings-sliders" : "savings-tool"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const [i, f] of fields.entries()) {
+      const to = final[i];
+      if (to === f.from) continue;
+      if (reduce) {
+        f.set(to);
+        continue;
+      }
+      await new Promise<void>((done) => {
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / 700, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          f.set(Math.round((f.from + (to - f.from) * eased) / f.step) * f.step);
+          if (t < 1) requestAnimationFrame(tick);
+          else done();
+        };
+        requestAnimationFrame(tick);
+      });
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    if (phone) await guideScrollTo(document.getElementById("savings-results"));
+    guideHighlight(document.getElementById("savings-results"));
+
+    const [t, m, h, p] = final;
+    const hrs = (t * m * WORKING_DAYS) / 60;
+    const people = hrs * h;
+    const agent = t * WORKING_DAYS * p;
+    return [
+      `The sliders now show: ${t} tasks a day, ${m} minutes each, staff cost ₹${h} an hour, agent cost ₹${p} per task.`,
+      `Done by people: ${money(people)} a month. Done by an agent: ${money(agent)} a month.`,
+      `Estimated difference: ${money(Math.max(people - agent, 0))} a month, and about ${whole(hrs)} staff hours freed.`,
+      `Based on ${WORKING_DAYS} working days. It excludes setup and Sai Kiran's monthly fee.`,
+    ].join("\n");
+  });
+
   return (
     <section id="savings" aria-labelledby="savings-title" className="shell py-20 lg:py-32">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div id="savings-tool" className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <Reveal from="left">
             
@@ -76,7 +129,7 @@ export function Calculator() {
             </p>
           </Reveal>
 
-          <Reveal from="left" delay={0.1} className="mt-10 flex flex-col gap-7">
+          <Reveal id="savings-sliders" from="left" delay={0.1} className="mt-10 flex flex-col gap-7">
             <Slider label="Tasks handled per day" value={tasks} min={10} max={500} step={10} display={`${tasks}`} onChange={setTasks} />
             <Slider label="Minutes a person spends on each" value={minutes} min={1} max={30} step={1} display={`${minutes} min`} onChange={setMinutes} />
             <Slider label="Staff cost per hour" value={hourly} min={60} max={600} step={10} display={`₹${hourly}`} onChange={setHourly} />
@@ -84,7 +137,7 @@ export function Calculator() {
           </Reveal>
         </div>
 
-        <Reveal from="right" className="panel spotlight flex flex-col justify-between gap-10 p-6 sm:p-10">
+        <Reveal id="savings-results" from="right" className="panel spotlight flex flex-col justify-between gap-10 p-6 sm:p-10">
           <div aria-live="polite">
             <p className="eyebrow">Estimated difference per month</p>
             <p className="mt-4 text-[length:var(--text-display)] font-medium leading-none tracking-[-0.045em]">

@@ -4,6 +4,7 @@ import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { scenes, type Scene } from "@/lib/content";
+import { guideScrollTo, useGuideAction } from "@/lib/guide-actions";
 import { Reveal } from "./Reveal";
 
 const SCENE_MS = 9000;
@@ -262,6 +263,22 @@ export function Explainer() {
     setIndex(Math.min(Math.max(next, 0), scenes.length - 1));
   };
 
+  // Voice guide: step to a scene with the recorded narration paused, so the guide can talk
+  // over the silent video itself.
+  useGuideAction("show_walkthrough_scene", async ({ scene: n }) => {
+    const i = Math.min(Math.max(Math.round(Number(n) || 1) - 1, 0), scenes.length - 1);
+    setPlaying(false);
+    audioRef.current?.pause();
+    go(i);
+    // Let the new scene render first: the vertical scene makes the player taller.
+    await new Promise((r) => setTimeout(r, 450));
+    await guideScrollTo(document.getElementById("walkthrough-player"));
+    const s = scenes[i];
+    return `Now showing scene ${i + 1} of ${scenes.length}, "${s.kicker}", with the recorded voice paused. Headline: ${s.headline} What it says: ${s.narration}${
+      i < scenes.length - 1 ? "" : " This is the last scene."
+    }`;
+  });
+
   const toggle = () => {
     if (!playing && index === scenes.length - 1 && progress >= 1) go(0);
     setPlaying((p) => !p);
@@ -277,7 +294,7 @@ export function Explainer() {
           </h2>
         </Reveal>
 
-        <Reveal from="scale" delay={0.1} className="panel spotlight mt-12 overflow-hidden">
+        <Reveal id="walkthrough-player" from="scale" delay={0.1} className="panel spotlight mt-12 overflow-hidden">
           <div className="relative grid min-h-[30rem] items-center gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:p-14">
             <div
               aria-hidden="true"

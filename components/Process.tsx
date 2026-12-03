@@ -22,9 +22,9 @@ export function Process() {
             <span className="block h-full w-1/4 animate-sweep bg-gradient-to-r from-transparent via-mint to-transparent" />
           </div>
 
-          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol id="how-steps" className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {processSteps.map((step, i) => (
-              <li key={step.title}>
+              <li key={step.title} id={`how-step-${i + 1}`} className="rounded-2xl">
                 <Reveal delay={i * 0.1}>
                   <span className="relative grid size-11 place-items-center rounded-full border border-line-strong bg-ink font-mono text-sm text-mint">
                     {String(i + 1).padStart(2, "0")}

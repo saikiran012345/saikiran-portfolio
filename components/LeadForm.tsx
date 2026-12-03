@@ -108,7 +108,7 @@ export function LeadForm() {
               </div>
             </div>
           ) : (
-            <form onSubmit={onSubmit} noValidate aria-busy={status === "sending"} className="flex flex-col gap-5">
+            <form id="contact-form" onSubmit={onSubmit} noValidate aria-busy={status === "sending"} className="flex flex-col gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm text-mute">Your name</label>

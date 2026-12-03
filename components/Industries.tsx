@@ -16,7 +16,7 @@ export function Industries() {
           </p>
         </Reveal>
 
-        <ul>
+        <ul id="industries-list">
           {industries.map((item, i) => (
             <li key={item.name}>
               <Reveal from="right" delay={i * 0.06}>

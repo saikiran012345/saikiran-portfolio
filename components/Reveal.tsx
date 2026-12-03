@@ -8,6 +8,7 @@ type Props = {
   delay?: number;
   from?: "up" | "left" | "right" | "scale";
   className?: string;
+  id?: string;
 };
 
 const offsets = {
@@ -17,10 +18,11 @@ const offsets = {
   scale: { scale: 0.94 },
 };
 
-export function Reveal({ children, delay = 0, from = "up", className }: Props) {
+export function Reveal({ children, delay = 0, from = "up", className, id }: Props) {
   const reduce = useReducedMotion();
   return (
     <motion.div
+      id={id}
       className={className}
       initial={reduce ? false : { opacity: 0, ...offsets[from] }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
