@@ -15,24 +15,32 @@ export const resume = {
   portfolio: portfolioUrl.replace(/^https?:\/\//, ""),
 
   summary:
-    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. Built about 80% of the Talenser platform end to end, from requirements to deployment, and was promoted from intern to full-time within six months. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue. Currently at Talenser and available to join within 15 days.",
+    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. About one year of hands-on experience at Talenser, an HR tech platform, building about 80% of the product end to end, from requirements to deployment. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue. Currently at Talenser and available to join within 15 days.",
 
   skills: [
     {
-      group: "AI and Agents",
-      items: ["AI Agents", "AI Voice Agents", "Conversational AI", "LLM Integration", "Prompt Engineering", "Generative AI", "ElevenLabs Agents", "Text-to-Speech", "RAG (Retrieval-Augmented Generation)", "Embeddings", "Vector Databases (Cloudflare)", "Machine Learning Fundamentals", "NLP Fundamentals"],
+      group: "AI and Generative AI",
+      items: ["AI Agents", "AI Voice Agents", "Conversational AI", "LLM Integration", "Prompt Engineering", "Generative AI", "RAG (Retrieval-Augmented Generation)", "Embeddings", "Vector Databases (Cloudflare)", "ElevenLabs", "Text-to-Speech", "Machine Learning Fundamentals", "NLP Fundamentals"],
+    },
+    {
+      group: "Frontend",
+      items: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Three.js", "WebGL"],
+    },
+    {
+      group: "Backend and Databases",
+      items: ["Node.js", "REST APIs", "Webhooks", "SQL", "PostgreSQL", "Authentication", "Authorization", "Python (Basic)", "FastAPI (Basic)"],
     },
     {
       group: "Automation",
-      items: ["n8n", "Workflow Automation", "Business Process Automation", "REST APIs", "Webhooks", "Email Automation", "Content Automation", "Data Pipelines"],
+      items: ["n8n", "Workflow Automation", "Business Process Automation", "Email Automation", "Content Automation", "Job Market Intelligence Automation", "Data Pipelines"],
     },
     {
-      group: "Full Stack",
-      items: ["Next.js", "React", "TypeScript", "JavaScript", "Node.js", "Tailwind CSS", "Three.js", "WebGL", "HTML", "CSS"],
+      group: "Testing",
+      items: ["Unit Testing", "API Testing", "Debugging", "Code Review"],
     },
     {
-      group: "Tools",
-      items: ["Claude Code", "OpenAI Codex", "Git", "GitHub", "Vercel", "Cloudflare", "Docker", "Hostinger VPS", "AI-Assisted Development"],
+      group: "Cloud and Tools",
+      items: ["Git", "GitHub", "Vercel", "Cloudflare", "Hostinger VPS", "WebRTC", "Claude Code", "OpenAI Codex", "AI-Assisted Development", "Docker (Basic)", "AWS (Basic)", "CI/CD (Basic)"],
     },
   ],
 
@@ -41,8 +49,7 @@ export const resume = {
       company: "Talenser",
       location: "Hyderabad, India (On-site)",
       roles: [
-        { title: "AI-Native Full Stack Developer", dates: "June 2026 – Present" },
-        { title: "AI-Native Full Stack Developer (Intern)", dates: "January 2026 – June 2026" },
+        { title: "AI Full Stack Developer", dates: "January 2026 – Present" },
       ],
       bullets: [
         "Built about 80% of the Talenser platform end to end with AI-assisted development (Claude Code, OpenAI Codex) and n8n, designing and developing both the frontend and the backend, including the job posting flow, from requirements to deployment.",

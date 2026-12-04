@@ -16,7 +16,7 @@ export default function ResumePage() {
   return (
     <main className="resume-print">
       <style>{`
-        @page { size: A4; margin: 11mm 13mm; }
+        @page { size: A4; margin: 10mm 12mm; }
         html { color-scheme: light !important; background: #fff !important; }
         body { background: #fff !important; color: #111 !important; }
         body > div[aria-hidden] { display: none !important; }
@@ -24,6 +24,7 @@ export default function ResumePage() {
         .resume-print { max-width: 186mm; margin: 0 auto; padding: 0; }
         @media screen { .resume-print { padding: 32px 24px; } }
         ${resumeDocCss}
+        .resume-print .resume-doc { line-height: 1.28; }
       `}</style>
       <ResumeDocument />
     </main>
