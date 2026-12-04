@@ -1,5 +1,5 @@
 // Every part of the page the voice guide can show and explain.
-// The guide's "show_section" tool scrolls to `target`; "resume" and "certificate" open their pop-ups.
+// The guide's "show_section" tool scrolls to `target`; "resume" opens its pop-up.
 // Keep this in step with the page when a section is added or renamed, then run: npm run voice:agent
 
 export type GuideSection = {
@@ -39,13 +39,6 @@ export const guideSections: GuideSection[] = [
     target: "resume",
     name: "His resume",
     about: "Opens his full resume in a pop-up, with a button to download the PDF.",
-  },
-  {
-    key: "certificate",
-    target: "certificates",
-    name: "Experience certificate",
-    about:
-      "His experience certificate from Talenser, signed by the founder, covering his work as an AI-native full stack developer on the platform, the AI agents and the automation workflows. It can be opened full size and downloaded.",
   },
   {
     key: "agents",

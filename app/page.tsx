@@ -4,7 +4,6 @@ import { Explainer } from "@/components/Explainer";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Builder } from "@/components/Builder";
-import { Certificates } from "@/components/Certificates";
 import { Industries } from "@/components/Industries";
 import { LeadForm } from "@/components/LeadForm";
 import { Nav } from "@/components/Nav";
@@ -26,7 +25,6 @@ export default function Home() {
         <Hero />
         <Process />
         <Builder />
-        <Certificates />
         <Agents />
         <Explainer />
         <Calculator />

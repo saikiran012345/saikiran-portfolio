@@ -70,7 +70,7 @@ function Panel({ onClose }: { onClose: () => void }) {
     onError: () => setProblem("failed"),
     clientTools: {
       // Scrolls to a section's heading, then brings its main content fully into view.
-      // Also opens the resume or certificate pop-up.
+      // Also opens the resume pop-up.
       show_section: async ({ section }: { section?: unknown }) => {
         const found = guideSections.find((s) => s.key === section);
         if (!found) return `Unknown section. Use one of: ${guideSections.map((s) => s.key).join(", ")}.`;
@@ -86,7 +86,6 @@ function Panel({ onClose }: { onClose: () => void }) {
           // Give the visitor a moment on the heading, then move on to the content.
           window.setTimeout(() => void guideScrollTo(document.getElementById(found.focus!)), 1600);
         }
-        if (found.key === "certificate") window.setTimeout(() => window.dispatchEvent(new Event("guide:open-certificate")), 700);
         return `Now showing "${found.name}" on the visitor's screen${found.focus ? ", heading first and then its content" : ""}.`;
       },
       show_agent: async (params: Record<string, unknown>) => {
@@ -303,7 +302,7 @@ export function VoiceGuide() {
 
   useEffect(() => {
     if (!open) return;
-    // Escape closes an open resume or certificate pop-up first, not the guide (which would end the call).
+    // Escape closes an open resume pop-up first, not the guide (which would end the call).
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && !document.querySelector("dialog[open]") && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

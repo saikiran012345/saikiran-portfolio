@@ -15,7 +15,7 @@ const toolConfigs = [
     type: "client",
     name: "show_section",
     description:
-      "Scrolls the visitor's screen to a section of the portfolio, or opens Sai Kiran's resume or certificate. Use it whenever you talk about a part of the page or the visitor asks to see something.",
+      "Scrolls the visitor's screen to a section of the portfolio, or opens Sai Kiran's resume. Use it whenever you talk about a part of the page or the visitor asks to see something.",
     expects_response: true,
     response_timeout_secs: 5,
     parameters: {

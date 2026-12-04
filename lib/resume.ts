@@ -15,7 +15,7 @@ export const resume = {
   portfolio: portfolioUrl.replace(/^https?:\/\//, ""),
 
   summary:
-    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. Built about 80% of the Talenser platform end to end, from requirements to deployment, and was promoted from intern to full-time within six months. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue.",
+    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. Built about 80% of the Talenser platform end to end, from requirements to deployment, and was promoted from intern to full-time within six months. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue. Currently at Talenser and available to join within 15 days.",
 
   skills: [
     {
