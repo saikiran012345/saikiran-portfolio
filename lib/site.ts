@@ -9,6 +9,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: "#voice-demo", label: "Live demo" },
   { href: "#how", label: "How I work" },
   { href: "#builder", label: "About me" },
   { href: "#agents", label: "Agents" },

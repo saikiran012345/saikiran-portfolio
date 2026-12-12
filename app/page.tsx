@@ -9,6 +9,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { Nav } from "@/components/Nav";
 import { Process } from "@/components/Process";
 import { Stats } from "@/components/Stats";
+import { VoiceDemo } from "@/components/VoiceDemo";
 import { VoiceGuide } from "@/components/VoiceGuide";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <VoiceDemo />
         <Process />
         <Builder />
         <Agents />

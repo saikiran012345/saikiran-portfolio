@@ -11,7 +11,8 @@
     "resume:pdf": "node scripts/resume-pdf.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "voice:sales-agent": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-sales-agent.mjs"
   },
   "dependencies": {
     "@elevenlabs/react": "^1.22.1",

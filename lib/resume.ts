@@ -15,20 +15,20 @@ export const resume = {
   portfolio: portfolioUrl.replace(/^https?:\/\//, ""),
 
   summary:
-    "AI Full Stack Developer and AI Automation Engineer who ships production web applications, AI voice agents and business process automations using AI-assisted development (Claude Code, OpenAI Codex) and n8n. About one year of hands-on experience at Talenser, an HR tech platform, building about 80% of the product end to end, from requirements to deployment. Built an AI agents platform with a live ElevenLabs voice agent, a WebGL interface and lead capture in Next.js and TypeScript. A BBA background keeps every build tied to time saved, cost reduced and revenue. Currently at Talenser and available to join within 15 days.",
+    "AI Full Stack Developer and AI Automation Engineer with about one year of hands-on experience building production web applications, AI voice agents and business process automations. At Talenser, an HR tech platform, built about 80% of the product end to end in React, Next.js, TypeScript and Node.js, from requirements to deployment, including RAG-based candidate matching with embeddings and a vector database. Works daily with LLM APIs, n8n and AI-assisted development (Claude Code, OpenAI Codex). A BBA graduate who ties each build to time saved, cost reduced and revenue. Available to join within 15 days.",
 
   skills: [
     {
       group: "AI and Generative AI",
-      items: ["AI Agents", "AI Voice Agents", "Conversational AI", "LLM Integration", "Prompt Engineering", "Generative AI", "RAG (Retrieval-Augmented Generation)", "Embeddings", "Vector Databases (Cloudflare)", "ElevenLabs", "Text-to-Speech", "Machine Learning Fundamentals", "NLP Fundamentals"],
+      items: ["AI Agents", "Agentic Workflows", "AI Voice Agents", "Conversational AI", "LLM Integration", "OpenAI API", "Claude API", "Prompt Engineering", "Generative AI", "RAG (Retrieval-Augmented Generation)", "Embeddings", "Vector Databases (Cloudflare)", "ElevenLabs", "Text-to-Speech", "Machine Learning Fundamentals", "NLP Fundamentals"],
     },
     {
       group: "Frontend",
-      items: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Three.js", "WebGL"],
+      items: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Responsive Design", "Three.js", "WebGL"],
     },
     {
       group: "Backend and Databases",
-      items: ["Node.js", "REST APIs", "Webhooks", "SQL", "PostgreSQL", "Authentication", "Authorization", "Python (Basic)", "FastAPI (Basic)"],
+      items: ["Node.js", "REST APIs", "API Integration", "Webhooks", "SQL", "PostgreSQL", "Authentication", "Authorization", "Python (Basic)", "FastAPI (Basic)"],
     },
     {
       group: "Automation",
@@ -42,6 +42,10 @@ export const resume = {
       group: "Cloud and Tools",
       items: ["Git", "GitHub", "Vercel", "Cloudflare", "Hostinger VPS", "WebRTC", "Claude Code", "OpenAI Codex", "AI-Assisted Development", "Docker (Basic)", "AWS (Basic)", "CI/CD (Basic)"],
     },
+    {
+      group: "Soft Skills",
+      items: ["Ownership", "Requirements Gathering", "Stakeholder Communication", "Problem Solving", "Cross-functional Collaboration", "Fast Learning"],
+    },
   ],
 
   experience: [
@@ -49,16 +53,16 @@ export const resume = {
       company: "Talenser",
       location: "Hyderabad, India (On-site)",
       roles: [
-        { title: "AI Full Stack Developer", dates: "January 2026 – Present" },
+        { title: "AI Full Stack Developer", dates: "Jan 2026 – Present" },
       ],
       bullets: [
-        "Built about 80% of the Talenser platform end to end with AI-assisted development (Claude Code, OpenAI Codex) and n8n, designing and developing both the frontend and the backend, including the job posting flow, from requirements to deployment.",
-        "Built AI talent-to-job matching using embeddings, a Cloudflare vector database and RAG (retrieval-augmented generation), so the platform matches candidates to the right roles and companies.",
-        "Developed an AI voice agent that handles inbound calls and queries automatically, reducing manual follow-up and support effort.",
-        "Built a job-market intelligence automation that turns raw job data into trending-role and salary insights for the business.",
-        "Designed AI-driven email automation workflows for outreach and replies, removing repetitive manual work from the team.",
-        "Built an automated blog content pipeline that generates and publishes content on a fixed schedule.",
-        "Connected systems with REST APIs and webhooks in n8n, and reviewed, tested and debugged generated code before release to keep automations reliable in production.",
+        "Delivered about 80% of the Talenser platform end to end, frontend and backend, including the job posting flow, using AI-assisted development (Claude Code, OpenAI Codex) and n8n, from requirements to deployment.",
+        "Engineered AI talent-to-job matching with embeddings, a Cloudflare vector database and RAG (retrieval-augmented generation) to match candidates with the right roles and companies.",
+        "Developed an AI voice agent that interviews candidates and answers inbound calls and queries, cutting manual follow-up and support effort.",
+        "Automated job-market intelligence, turning raw job data into trending-role and salary insights for the business.",
+        "Designed AI email agents for outreach and replies, removing repetitive manual work from the team.",
+        "Launched an automated blog content pipeline that generates and publishes posts on a fixed schedule.",
+        "Integrated systems through REST APIs and webhooks in n8n; reviewed, tested and debugged AI-generated code before release to keep automations reliable in production.",
       ],
     },
   ],
@@ -72,7 +76,7 @@ export const resume = {
         "Built a full-stack platform that demonstrates three business-process AI agents (order-to-invoice, payment collection, lead-to-appointment) through animated step-by-step runs.",
         "Integrated a live ElevenLabs voice agent over WebRTC with server-issued tokens, an empathetic sales persona, a role-play mode that acts as the visitor's own business agent, and structured lead data collection.",
         "Generated multi-scene narration with the ElevenLabs Text-to-Speech API and synced it to an animated walkthrough player.",
-        "Built a validated, consent-based lead capture API, a WebGL particle interface with custom GLSL shaders, and an accessible, responsive UI.",
+        "Created a validated, consent-based lead capture API, a WebGL particle interface with custom GLSL shaders, and an accessible, responsive UI.",
       ],
     },
   ],

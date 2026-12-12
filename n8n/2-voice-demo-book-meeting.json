@@ -1,0 +1,217 @@
+{
+  "name": "Voice demo 2 - book strategy call (agent tool)",
+  "nodes": [
+    {
+      "id": "7f4d1de3-c1c3-4645-be33-92487ff0b405",
+      "name": "Agent tool webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-demo-book",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "002a70f7-4a37-408e-9b55-520e10960cc5"
+    },
+    {
+      "id": "53319f1b-44cb-4ef4-a990-6d7d74efd43f",
+      "name": "Work out the slot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// The agent sends start_time like 2026-12-15T11:00:00+05:30. The call is 30 minutes.\nconst b = $json.body;\nconst start = new Date(b.start_time);\nif (isNaN(start)) throw new Error('start_time is not a valid date: ' + b.start_time);\nconst end = new Date(start.getTime() + 30 * 60 * 1000);\nreturn [{ json: { ...b, timeMin: start.toISOString(), timeMax: end.toISOString() } }];"
+      }
+    },
+    {
+      "id": "2c86c056-50a6-42d9-833a-3a43c7a2444a",
+      "name": "Google: check free/busy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/calendar/v3/freeBusy",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ timeMin: $json.timeMin, timeMax: $json.timeMax, timeZone: \"Asia/Kolkata\", items: [{ id: \"primary\" }] }) }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleCalendarOAuth2Api"
+      }
+    },
+    {
+      "id": "361d06c5-5b7c-4cf8-90d4-16e8f4b41cc4",
+      "name": "Check the slot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Free if nothing is in the calendar and it falls Monday to Saturday, 10 am to 6 pm India time.\nconst slot = $('Work out the slot').first().json;\nconst busy = $json.calendars?.primary?.busy ?? [];\nconst ist = new Date(new Date(slot.timeMin).getTime() + 330 * 60 * 1000); // shift to India time\nconst day = ist.getUTCDay();\nconst minutes = ist.getUTCHours() * 60 + ist.getUTCMinutes();\nconst inHours = day !== 0 && minutes >= 600 && minutes + 30 <= 1080;\nconst istText = (d) => new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });\nconst next = new Date(new Date(slot.timeMin).getTime() + 60 * 60 * 1000);\nreturn [{ json: {\n  ...slot,\n  free: busy.length === 0 && inHours,\n  reason: !inHours ? 'outside working hours (Monday to Saturday, 10 am to 6 pm)' : busy.length ? 'that slot is already booked' : '',\n  start_text: istText(slot.timeMin),\n  suggested_time: istText(next),\n} }];"
+      }
+    },
+    {
+      "id": "a21f155a-3e50-42fc-ba46-85306b374b4f",
+      "name": "Slot free?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        820,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.free }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1e163487-453b-4c05-a34f-1db03e5b1124",
+      "name": "Google: create event + invite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        -120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/calendar/v3/calendars/primary/events?sendUpdates=all",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  summary: \"Strategy call: \" + ($json.business_name || $json.name),\n  description: \"Booked by Riya, the voice agent.\\nPhone: \" + ($json.phone || \"not given\") + \"\\n\" + ($json.notes || \"\"),\n  start: { dateTime: $json.timeMin, timeZone: \"Asia/Kolkata\" },\n  end: { dateTime: $json.timeMax, timeZone: \"Asia/Kolkata\" },\n  attendees: [{ email: $json.email }]\n}) }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleCalendarOAuth2Api"
+      }
+    },
+    {
+      "id": "be1b16b5-4fcc-4ca9-9289-7ba1ee407ffc",
+      "name": "Reply: booked",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1300,
+        -120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ booked: true, start_time: $('Slot free?').item.json.timeMin, message: \"Booked for \" + $('Slot free?').item.json.start_text + \". Invite sent to \" + $('Slot free?').item.json.email }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d0cf997a-a258-4328-87f6-2a14358f7373",
+      "name": "Reply: not free",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ booked: false, reason: $json.reason, suggested_time: $json.suggested_time }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Agent tool webhook": {
+      "main": [
+        [
+          {
+            "node": "Work out the slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Work out the slot": {
+      "main": [
+        [
+          {
+            "node": "Google: check free/busy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google: check free/busy": {
+      "main": [
+        [
+          {
+            "node": "Check the slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the slot": {
+      "main": [
+        [
+          {
+            "node": "Slot free?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slot free?": {
+      "main": [
+        [
+          {
+            "node": "Google: create event + invite",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply: not free",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google: create event + invite": {
+      "main": [
+        [
+          {
+            "node": "Reply: booked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

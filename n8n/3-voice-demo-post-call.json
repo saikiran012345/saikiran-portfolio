@@ -1,0 +1,85 @@
+{
+  "name": "Voice demo 3 - call summary and score to HubSpot",
+  "nodes": [
+    {
+      "id": "ef6fae11-a655-470f-bd64-6c4238488dab",
+      "name": "ElevenLabs post-call webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-demo-postcall",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "a773948a-48b5-4bc0-9c61-a46d38611095"
+    },
+    {
+      "id": "cf629766-594d-4adb-8df9-fd071743c0d2",
+      "name": "Pull out lead and summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// ElevenLabs post-call webhook: pull out what Riya collected and the call summary.\nconst d = $json.body.data ?? {};\nconst dc = d.analysis?.data_collection_results ?? {};\nconst v = (k) => dc[k]?.value ?? '';\nconst dyn = d.conversation_initiation_client_data?.dynamic_variables ?? {};\nconst email = String(v('lead_email') || dyn.lead_email || '').trim().toLowerCase();\nif (!email) return []; // HubSpot matches contacts by email; without one there is nothing to update.\nconst name = String(v('lead_name') || dyn.lead_name || '').trim();\nconst lines = [\n  d.analysis?.transcript_summary,\n  v('business_type') && 'Business: ' + v('business_type'),\n  v('main_goal') && 'Goal: ' + v('main_goal'),\n  v('current_marketing') && 'Marketing today: ' + v('current_marketing'),\n  v('main_problem') && 'Problem: ' + v('main_problem'),\n  v('start_timeline') && 'Wants to start: ' + v('start_timeline'),\n  v('meeting_booked') ? 'Strategy call booked: ' + v('meeting_time') : 'No meeting booked',\n  'Call type: ' + (dyn.call_type || 'inbound') + ', ElevenLabs conversation ' + d.conversation_id,\n].filter(Boolean);\nreturn [{ json: {\n  email,\n  firstname: name.split(' ')[0] || undefined,\n  lastname: name.split(' ').slice(1).join(' ') || undefined,\n  phone: v('lead_phone') || dyn.lead_phone || dyn.system__caller_id || undefined,\n  company: v('business_name') || dyn.business_name || undefined,\n  ai_lead_score: v('lead_score') || 'unknown',\n  call_summary: lines.join('\\n'),\n} }];"
+      }
+    },
+    {
+      "id": "6f4c73d6-127a-4d17-9d3a-6012874846c2",
+      "name": "HubSpot: save score and summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: [{ idProperty: \"email\", id: $json.email, properties: Object.fromEntries(Object.entries($json).filter(([, value]) => value !== undefined && value !== \"\")) }] }) }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "notes": "Header Auth: Authorization = Bearer <HubSpot service key>",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "ElevenLabs post-call webhook": {
+      "main": [
+        [
+          {
+            "node": "Pull out lead and summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull out lead and summary": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: save score and summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
